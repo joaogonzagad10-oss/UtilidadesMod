@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="MIT"
+
+[[mods]]
+modId="luvadocolapso"
+version="${file.jarVersion}"
+displayName="Luva do Colapso"
+authors="Zonolox Studios"
+description='''
+Uma manopla de pedra rachada com 8 poderes. Segure a luva e aperte H para abrir a roda de poderes.
+'''
+
+[[dependencies.luvadocolapso]]
+modId="forge"
+mandatory=true
+versionRange="[40,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.luvadocolapso]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.18.2,1.19)"
+ordering="NONE"
+side="BOTH"
