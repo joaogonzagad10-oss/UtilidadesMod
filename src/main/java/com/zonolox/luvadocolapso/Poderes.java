@@ -117,6 +117,7 @@ public class Poderes {
     private static Mob mirarMob(Player p, double alcance) {
         BlockHitResult b = mirarBloco(p, alcance);
         LivingEntity e = noCaminho(p.level, p.getEyePosition(), b.getLocation(), 0.35, x -> x instanceof Mob);
+        if (e == null) e = noCaminho(p.level, p.getEyePosition(), b.getLocation(), 0.9, x -> x instanceof Mob && p.hasLineOfSight(x)); // mira folgada pro celular
         return (Mob) e;
     }
 
@@ -188,6 +189,7 @@ public class Poderes {
         BlockState s = p.level.getBlockState(pos);
         p.level.setBlock(pos, p.level.getFluidState(pos).createLegacyBlock(), 3);
         PedacoEntity e = new PedacoEntity(p.level, Vec3.atBottomCenterOf(pos), List.of(new PedacoEntity.Parte(BlockPos.ZERO, s)), p, false);
+        e.segurar(e.position()); // ja nasce preso, senao cai antes
         p.level.addFreshEntity(e);
         SEGURANDO.put(p.getUUID(), e);
         linha(p.getLevel(), p.getEyePosition().add(0, -0.4, 0), Vec3.atCenterOf(pos), Poder.PUXAO, 14);
@@ -214,6 +216,7 @@ public class Poderes {
             p.level.setBlock(q, p.level.getFluidState(q).createLegacyBlock(), 3);
         }
         PedacoEntity e = new PedacoEntity(p.level, Vec3.atBottomCenterOf(c), partes, p, true);
+        e.segurar(e.position()); // ja nasce preso, senao cai antes
         p.level.addFreshEntity(e);
         SEGURANDO.put(p.getUUID(), e);
         p.getLevel().sendParticles(ParticleTypes.EXPLOSION, c.getX() + .5, c.getY() + 1, c.getZ() + .5, 4, 1, 0.3, 1, 0);
@@ -385,7 +388,7 @@ public class Poderes {
         ONDAS.add(new Onda(p.getLevel(), p.blockPosition().below(), p));
         som(p, SoundEvents.WITHER_SPAWN, 0.7f, 0.5f);
         som(p, SoundEvents.GENERIC_EXPLODE, 2f, 0.5f);
-        p.getLevel().sendParticles(ParticleTypes.EXPLOSION_EMITTER, p.getX(), p.getY(), p.getZ(), 1, 0, 0, 0, 0);
+        for (int r = 1; r <= 3; r++) anel(p.getLevel(), p.position().add(0, 0.15, 0), r, Poder.COLAPSO, r * 14);
         return true;
     }
 
