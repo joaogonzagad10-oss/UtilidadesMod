@@ -85,14 +85,17 @@ public class TesteAuto {
             case 372 -> usar(Poder.CONGELAR);
             case 380 -> { foto("10_congelar"); contar("congelado A"); }
             case 420 -> contar("congelado B");
-            case 422 -> usar(Poder.BURACO);
+            case 421 -> { cmd("kill @e[type=!player]", "tp @p 0.5 -59 0.5 180 9", "summon zombie -4 -59 -9", "summon cow 5 -59 -8", "summon sheep 1 -59 -13", "summon pig -3 -59 -5"); olhar(180, 9); }
+            case 426 -> { contar("antes do buraco"); usar(Poder.BURACO); }
+            case 445 -> contar("sugando 1");
+            case 466 -> contar("sugando 2");
             case 465 -> foto("11_buraco");
             case 500 -> foto("12_buraco2");
             case 540 -> { contar("buraco fim"); olhar(90, 10); }
             case 545 -> usar(Poder.SALTO);
             case 560 -> { srv(p -> log("salto pos=" + p.position())); usar(Poder.VOLTAR); }
             case 575 -> srv(p -> log("voltou pos=" + p.position()));
-            case 580 -> { cmd("tp @p 0.5 -59 -20.5 180 15", "summon zombie 0.5 -59 -25", "summon cow 3 -59 -26", "summon husk -4 -59 -25"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); }
+            case 580 -> { cmd("tp @p 20.5 -59 20.5 180 15", "summon zombie 20.5 -59 15", "summon cow 23 -59 14", "summon husk 16 -59 15"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); }
             case 600 -> { foto("13_terceira"); usar(Poder.COLAPSO); }
             case 614 -> foto("14_colapso");
             case 628 -> { foto("15_colapso2"); contar("colapso"); }
