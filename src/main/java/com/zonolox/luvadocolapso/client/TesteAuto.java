@@ -25,6 +25,7 @@ import java.util.function.Consumer;
 @Mod.EventBusSubscriber(modid = LuvaMod.ID, value = Dist.CLIENT)
 public class TesteAuto {
     static int t = -1; static boolean criou;
+    static WorldPreset plano() { try { var f = WorldPreset.class.getDeclaredField("FLAT"); f.setAccessible(true); return (WorldPreset) f.get(null); } catch (Exception e) { throw new RuntimeException(e); } }
     static void log(String s) { System.out.println("TESTE " + t + " " + s); }
     static void srv(Consumer<ServerPlayer> c) {
         var s = Minecraft.getInstance().getSingleplayerServer();
@@ -47,7 +48,7 @@ public class TesteAuto {
         if (!criou && mc.screen instanceof TitleScreen) {
             criou = true;
             var ra = RegistryAccess.BUILTIN.get();
-            mc.createLevel("t", new LevelSettings("t", GameType.CREATIVE, false, Difficulty.NORMAL, true, new GameRules(), DataPackConfig.DEFAULT), ra, WorldPreset.FLAT.create(ra, 5L, false, false));
+            mc.createLevel("t", new LevelSettings("t", GameType.CREATIVE, false, Difficulty.NORMAL, true, new GameRules(), DataPackConfig.DEFAULT), ra, plano().create(ra, 5L, false, false));
             return;
         }
         if (mc.player == null || mc.level == null) return;
