@@ -39,7 +39,7 @@ public class TesteAuto {
     }
     static void foto(String n) { Minecraft mc = Minecraft.getInstance(); Screenshot.grab(mc.gameDirectory, n + ".png", mc.getMainRenderTarget(), x -> {}); log("foto " + n); }
     static void olhar(float yaw, float pitch) { var p = Minecraft.getInstance().player; p.setYRot(yaw); p.setXRot(pitch); srv(s -> { s.setYRot(yaw); s.setXRot(pitch); }); }
-    static void contar(String o) { srv(p -> { StringBuilder b = new StringBuilder(o); p.getLevel().getAllEntities().forEach(e -> { if (e != p) b.append(" [").append(e.getType().toShortString()).append(String.format(" %.1f,%.1f,%.1f", e.getX(), e.getY(), e.getZ())).append(e instanceof net.minecraft.world.entity.LivingEntity l ? " vida=" + l.getHealth() + " alt=" + l.getBbHeight() : "").append("]"); }); log(b.toString()); }); }
+    static void contar(String o) { srv(p -> { StringBuilder b = new StringBuilder(o); p.getLevel().getAllEntities().forEach(e -> { if (e != p && e.distanceTo(p) < 40 && !(e instanceof net.minecraft.world.entity.item.ItemEntity) && e.getType() != net.minecraft.world.entity.EntityType.SLIME) b.append(" [").append(e.getType().toShortString()).append(String.format(" %.1f,%.1f,%.1f", e.getX(), e.getY(), e.getZ())).append(e instanceof net.minecraft.world.entity.LivingEntity l ? " vida=" + l.getHealth() + " alt=" + l.getBbHeight() : "").append("]"); }); log(b.toString()); }); }
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent e) {
@@ -78,6 +78,7 @@ public class TesteAuto {
             case 287 -> usar(Poder.METEORO);
             case 293 -> foto("06_meteoro_voando");
             case 330 -> { contar("meteoro caiu"); foto("07_cratera"); cmd("tp @p 0.5 -59 0.5 180 8", "summon zombie 0.5 -59 -8 {NoAI:0b,IsBaby:0b,ArmorItems:[{},{},{},{id:stone,Count:1b}]}", "summon sheep 4 -59 -9", "summon chicken -3 -59 -9"); }
+            case 340 -> { olhar(180, 2); contar("normal"); }
             case 345 -> usar(Poder.TAMANHO);
             case 356 -> { contar("mini"); foto("08_mini"); usar(Poder.TAMANHO); }
             case 370 -> { contar("gigante"); foto("09_gigante"); }

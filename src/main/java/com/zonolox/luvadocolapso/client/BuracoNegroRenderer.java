@@ -46,7 +46,7 @@ public class BuracoNegroRenderer extends EntityRenderer<BuracoNegroEntity> {
             pose.pushPose();
             pose.mulPose(Vector3f.ZP.rotationDegrees(18));
             pose.mulPose(Vector3f.YP.rotationDegrees(t * (9 - k * 2.5f) + k * 50));
-            plano(d, pose, 2.6f - k * 0.45f, k * 0.03f, k == 1 ? 0xFFB070FF : 0xFFFF9A50);
+            plano(d, pose, 2.6f - k * 0.45f, k * 0.03f, k == 1 ? 0xFF4A2A80 : 0xFF8A4820);
             pose.popPose();
         }
         // halo sempre virado pra camera
@@ -54,7 +54,7 @@ public class BuracoNegroRenderer extends EntityRenderer<BuracoNegroEntity> {
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
         pose.mulPose(Vector3f.XP.rotationDegrees(90));
         pose.mulPose(Vector3f.YP.rotationDegrees(-t * 6));
-        plano(d, pose, 1.45f, 0, 0xFFC080FF);
+        plano(d, pose, 1.45f, 0, 0xFF4C2C78);
         pose.popPose();
 
         pose.popPose();
